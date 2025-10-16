@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comece com Deus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-home" data-theme="light">
+  <header class="topnav" role="banner" aria-label="Cabeçalho principal">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Início">
+        <span class="brand-logo">✝</span>
+        <span class="brand-text">Comece com Deus</span>
+      </a>
+
+      <nav class="navbar" role="navigation" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link active">Início</a>
+        <a href="versiculo.html" class="nav-link">Versículo</a>
+        <a href="oracao.html" class="nav-link">Oração</a>
+        <a href="calendario.html" class="nav-link">Calendário</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Alternar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="hero card">
+      <h1 class="hero-title">Comece com Deus</h1>
+      <p class="hero-sub">Um momento diário de palavra e oração — claro, acolhedor e fácil de usar.</p>
+
+      <div class="cta-row" role="toolbar" aria-label="Ações principais">
+        <a class="cta" href="versiculo.html">Versículo do Dia</a>
+        <a class="cta outline" href="oracao.html">Oração do Dia</a>
+        <a class="cta" href="calendario.html">Calendário</a>
+      </div>
+
+      <p class="help">Suas leituras são salvas automaticamente no navegador. Use o botão de som para ouvir.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year"></span> Comece com Deus — Com fé e simplicidade.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script> document.getElementById('year').textContent = new Date().getFullYear(); </script>
+</body>
+</html>

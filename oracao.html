@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oração do Dia — Comece com Deus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-prayer" data-theme="light">
+  <header class="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo">✝</span><span class="brand-text">Comece com Deus</span></a>
+      <nav class="navbar">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="versiculo.html" class="nav-link">Versículo</a>
+        <a href="oracao.html" class="nav-link active">Oração</a>
+        <a href="calendario.html" class="nav-link">Calendário</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Alternar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="card centered-card">
+      <h2 class="panel-title">Oração do Dia</h2>
+      <div class="meta">Hoje — <span id="dateDisplayPrayer"></span></div>
+
+      <p id="oracaoTexto" class="reading" aria-live="polite">Carregando…</p>
+
+      <div class="controls">
+        <button id="regeneratePrayer" class="btn primary">Gerar outra (salvar)</button>
+        <button id="playSoundPrayer" class="btn outline" aria-label="Ouvir oração">🔊 Ouvir</button>
+        <button id="stopSoundPrayer" class="btn outline" aria-label="Parar leitura">⏹ Parar</button>
+      </div>
+
+      <p class="note">Toque em “Gerar outra” para obter uma nova oração — ela será salva para hoje.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      mostrarDataAtual();
+      mostrarOracaoDoDia();
+      document.getElementById('regeneratePrayer').onclick = () => {
+        gerarOracao(true);
+        showToast('Oração salva para hoje.');
+        updateCalendarIfPresent();
+      };
+      document.getElementById('playSoundPrayer').onclick = () => lerTexto('oracaoTexto');
+      document.getElementById('stopSoundPrayer').onclick = () => pararLeitura();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Versículo do Dia — Comece com Deus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-verse" data-theme="light">
+  <header class="topnav" role="banner">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo">✝</span><span class="brand-text">Comece com Deus</span></a>
+      <nav class="navbar" role="navigation">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="versiculo.html" class="nav-link active">Versículo</a>
+        <a href="oracao.html" class="nav-link">Oração</a>
+        <a href="calendario.html" class="nav-link">Calendário</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Alternar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="card centered-card">
+      <h2 class="panel-title">Versículo do Dia</h2>
+      <div class="meta">Hoje — <span id="dateDisplay"></span></div>
+
+      <blockquote id="versiculoTexto" class="reading" aria-live="polite">Carregando…</blockquote>
+
+      <div class="controls">
+        <button id="regenerateVerse" class="btn primary">Gerar outro (salvar)</button>
+        <button id="playSoundVerse" class="btn outline" aria-label="Ouvir versículo">🔊 Ouvir</button>
+        <button id="stopSoundVerse" class="btn outline" aria-label="Parar leitura">⏹ Parar</button>
+      </div>
+
+      <p class="note">Toque em “Gerar outro” para obter uma nova seleção — ela será salva para hoje.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      mostrarDataAtual();
+      mostrarVersiculoDoDia();
+      document.getElementById('regenerateVerse').onclick = () => {
+        gerarVersiculo(true);
+        showToast('Versículo salvo para hoje.');
+        updateCalendarIfPresent();
+      };
+      document.getElementById('playSoundVerse').onclick = () => lerTexto('versiculoTexto');
+      document.getElementById('stopSoundVerse').onclick = () => pararLeitura();
+    });
+  </script>
+</body>
+</html>

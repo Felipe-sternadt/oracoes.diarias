@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calendário Espiritual — Comece com Deus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="calendario" data-theme="light">
+  <header class="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-logo">✝</span><span class="brand-text">Comece com Deus</span></a>
+      <nav class="navbar">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="versiculo.html" class="nav-link">Versículo</a>
+        <a href="oracao.html" class="nav-link">Oração</a>
+        <a href="calendario.html" class="nav-link active">Calendário</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Alternar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap calendar-wrap">
+    <section class="card calendar-card">
+      <h2 class="panel-title">Calendário Espiritual</h2>
+
+      <div class="calendar-controls">
+        <button id="prevMonth" class="icon-btn" aria-label="Mês anterior">◀</button>
+        <div id="monthYear" class="month-year" aria-live="polite"></div>
+        <button id="nextMonth" class="icon-btn" aria-label="Próximo mês">▶</button>
+      </div>
+
+      <div class="weeknames">
+        <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+      </div>
+
+      <div id="calendar" class="calendar-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="popup" class="popup" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="popup-close" onclick="fecharPopup()" aria-label="Fechar">✕</button>
+    <div id="popupContent" class="popup-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initCalendar();
+      document.getElementById('prevMonth').onclick = () => changeMonth(-1);
+      document.getElementById('nextMonth').onclick = () => changeMonth(1);
+    });
+  </script>
+</body>
+</html>
